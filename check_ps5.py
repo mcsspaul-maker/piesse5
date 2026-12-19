@@ -11,7 +11,7 @@ URLS = [
 ]
 
 # Delay configurabile in secondi tra il controllo di una pagina e la successiva
-DELAY_BETWEEN_PAGES = 30
+DELAY_BETWEEN_PAGES = 5
 
 def check_ps5():
     headers = {
