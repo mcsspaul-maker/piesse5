@@ -30,22 +30,36 @@ def check_ps5():
                 continue
 
             soup = BeautifulSoup(response.text, 'html.parser')
-            page_text = soup.get_text()
+
+            # Cerchiamo specificamente il blocco "buy box" (la card bianca con il titolo e lo stato d'acquisto)
+            buy_box = soup.find('div', class_=lambda x: x and 'shadow-elevation-1-lc' in x)
+            
+            if not buy_box:
+                # Se non trova esattamente la classe della card, cerchiamo il blocco principale dei dettagli prodotto
+                buy_box = soup.find('section', class_=lambda x: x and 'theme--light' in x)
+
+            if buy_box:
+                box_text = buy_box.get_text()
+            else:
+                box_text = soup.get_text()
+
+            normalized_box_text = " ".join(box_text.lower().split())
+            
+            # Controllo di sicurezza: se il testo estratto è troppo corto, la pagina è incompleta
+            if len(normalized_box_text) < 50:
+                print("ATTENZIONE: Il box d'acquisto sembra incompleto o protetto. Salto il controllo per evitare falsi allarmi.")
+                continue
 
             unavailable_phrase = "non disponibile per l'acquisto"
+            is_unavailable = unavailable_phrase in normalized_box_text
             
-            normalized_page_text = " ".join(page_text.lower().split())
-            normalized_phrase = " ".join(unavailable_phrase.lower().split())
+            print(f"Testo estratto dal box (primi 200 caratteri): {normalized_box_text[:200]}")
 
-            print(f"Testo normalizzato estratto (primi 300 caratteri): {normalized_page_text[:300]}")
-
-            is_unavailable = normalized_phrase in normalized_page_text
-            
             if is_unavailable:
-                print("La PS5 in questa pagina risulta ANCORA NON DISPONIBILE per l'acquisto.")
+                print("La PS5 in questa card prodotto risulta ANCORA NON DISPONIBILE per l'acquisto.")
             else:
-                print("ATTENZIONE: La frase di non disponibilità NON è stata trovata! Potrebbe essere disponibile!")
-                send_telegram_notification(f"🚨 PS5 DISPONIBILE O PAGINA CAMBIATA! La frase 'non disponibile per l'acquisto' non è stata trovata sulla pagina:\n{url}")
+                print("ATTENZIONE: La frase di non disponibilità NON è stata trovata nella card prodotto!")
+                send_telegram_notification(f"🚨 PS5 DISPONIBILE O CARD CAMBIATA! La frase 'non disponibile per l'acquisto' non è stata trovata nel box d'acquisto:\n{url}")
 
         except Exception as e:
             print(f"Errore durante la richiesta per {url}: {e}")
@@ -80,6 +94,7 @@ def send_telegram_notification(message):
         print(f"Errore di connessione a Telegram: {e}")
 
 if __name__ == "__main__":
-    check_ps5()
+    check_5 = check_ps5()
+
 
 
