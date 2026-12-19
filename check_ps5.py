@@ -10,6 +10,9 @@ URLS = [
     "https://www.playstation.com/it-it/ps5/digital-edition-825-gb/product/fortnite-flowering-chaos-bundle/"
 ]
 
+# Frequenza di esecuzione in minuti (es. 15, 30, 60)
+CHECK_INTERVAL_MINUTES = 15
+
 # Delay configurabile in secondi tra il controllo di una pagina e la successiva
 DELAY_BETWEEN_PAGES = 5
 

@@ -2,7 +2,8 @@ name: Check PS5 Availability
 
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    # Esegue ogni 15 minuti, partendo dal minuto 7 (07, 22, 37, 52)
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
 
 jobs:
@@ -27,3 +28,4 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           python check_ps5.py
+
