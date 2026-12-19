@@ -33,9 +33,7 @@ def check_ps5():
 
         print(f"Testo normalizzato estratto (primi 500 caratteri): {normalized_page_text[:500]}")
 
-        #is_unavailable = normalized_phrase in normalized_page_text
-        is_unavailable = False  # TEST FORZATO TELEGRAM
-        print("MODIFICA TEST APPLICATA")
+        is_unavailable = normalized_phrase in normalized_page_text
         
         if is_unavailable:
             print("La PS5 risulta ANCORA NON DISPONIBILE per l'acquisto.")
